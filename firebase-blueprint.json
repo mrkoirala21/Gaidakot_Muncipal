@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "CharterDocument": {
+      "title": "Hospital Citizen Charter",
+      "description": "Single live Digital Citizen Charter document synced in real time across Gaidakot Basic Hospital lobby LED TVs and viewer devices.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "description": "Charter schema version (1)."
+        },
+        "hospital": {
+          "type": "object",
+          "description": "Hospital identity, emergency numbers, auto-cycle seconds, and update timestamp label."
+        },
+        "departments": {
+          "type": "array",
+          "description": "Core hospital departments (OPD, LAB, X-Ray, USG), bounded to max 10."
+        },
+        "officials": {
+          "type": "array",
+          "description": "Key statutory officials (Medical Superintendent, Information Officer, Grievance Hearing Officer), bounded to max 10."
+        },
+        "notices": {
+          "type": "array",
+          "description": "Scrolling public announcement ticker notices, bounded to max 20."
+        },
+        "insuranceSteps": {
+          "type": "array",
+          "description": "Health Insurance and free basic health service step-by-step patient guide, bounded to max 8."
+        },
+        "criticalServices": {
+          "type": "array",
+          "description": "24/7 Emergency, Ambulance, and Pharmacy highlight cards, bounded to max 6."
+        },
+        "doctorsOnDuty": {
+          "type": "array",
+          "description": "Daily on-duty doctor schedule entries, bounded to max 20."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the verified hospital admin who last published this charter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the live charter document was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the live charter document was last published."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "hospital",
+        "departments",
+        "officials",
+        "notices",
+        "insuranceSteps",
+        "criticalServices",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "Hospital Admin Allowlist Entry",
+      "description": "Marker document granting charter publishing rights to a verified hospital staff UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Fixed admin role."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/charters/{charterId}": {
+      "schema": { "$ref": "#/entities/CharterDocument" },
+      "description": "Publicly readable live charter document at /charters/main; writable only by verified hospital admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin UID allowlist records readable only by the matching authenticated user."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only connection check path (/test/connection) used on boot."
+    }
+  }
+}

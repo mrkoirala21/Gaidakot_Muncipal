@@ -1,0 +1,6 @@
+{
+  "name": "Gaidakot Basic Hospital – Digital Citizen Charter",
+  "description": "गैँडाकोट आधारभूत अस्पतालको डिजिटल नागरिक बडापत्र। OPD, प्रयोगशाला (LAB), एक्स-रे (X-Ray) र भिडियो एक्स-रे (USG) सेवा, लाग्ने समय, कोठा नं. र स्वास्थ्य बिमा विवरण।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

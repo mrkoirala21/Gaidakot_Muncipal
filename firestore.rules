@@ -1,0 +1,187 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'mrkoirala.12@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedAdminEmail()
+        || (isSignedIn() && request.auth.token.email_verified == true
+            && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidBilingualMap(m, maxLen) {
+      return m is map
+        && m.keys().hasAll(['ne', 'en'])
+        && m.keys().hasOnly(['ne', 'en'])
+        && m.ne is string && m.ne.size() <= maxLen
+        && m.en is string && m.en.size() <= maxLen;
+    }
+
+    function isValidHospitalInfo(h) {
+      return h is map
+        && h.keys().hasAll([
+          'name',
+          'municipality',
+          'charterTitle',
+          'emergencyPhone',
+          'emergencyPhoneNe',
+          'ambulancePhone',
+          'ambulancePhoneNe',
+          'grievanceOfficer',
+          'grievancePhone',
+          'websiteNote',
+          'autoCycleSeconds',
+          'lastUpdated'
+        ])
+        && h.keys().hasOnly([
+          'name',
+          'municipality',
+          'charterTitle',
+          'emergencyPhone',
+          'emergencyPhoneNe',
+          'ambulancePhone',
+          'ambulancePhoneNe',
+          'grievanceOfficer',
+          'grievancePhone',
+          'websiteNote',
+          'autoCycleSeconds',
+          'lastUpdated'
+        ])
+        && isValidBilingualMap(h.name, 160)
+        && isValidBilingualMap(h.municipality, 200)
+        && isValidBilingualMap(h.charterTitle, 160)
+        && h.emergencyPhone is string && h.emergencyPhone.size() <= 60
+        && h.emergencyPhoneNe is string && h.emergencyPhoneNe.size() <= 60
+        && h.ambulancePhone is string && h.ambulancePhone.size() <= 60
+        && h.ambulancePhoneNe is string && h.ambulancePhoneNe.size() <= 60
+        && isValidBilingualMap(h.grievanceOfficer, 160)
+        && h.grievancePhone is string && h.grievancePhone.size() <= 60
+        && isValidBilingualMap(h.websiteNote, 240)
+        && h.autoCycleSeconds is number && h.autoCycleSeconds >= 5 && h.autoCycleSeconds <= 120
+        && isValidBilingualMap(h.lastUpdated, 100);
+    }
+
+    function isValidCharterDoc(data) {
+      return data.keys().hasAll([
+          'schemaVersion',
+          'hospital',
+          'departments',
+          'officials',
+          'notices',
+          'insuranceSteps',
+          'criticalServices',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion',
+          'hospital',
+          'departments',
+          'officials',
+          'notices',
+          'insuranceSteps',
+          'criticalServices',
+          'doctorsOnDuty',
+          'updatedBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.schemaVersion is number && data.schemaVersion == 1
+        && isValidHospitalInfo(data.hospital)
+        && data.departments is list && data.departments.size() >= 1 && data.departments.size() <= 10
+        && data.departments[0] is map
+        && data.officials is list && data.officials.size() >= 1 && data.officials.size() <= 10
+        && data.officials[0] is map
+        && data.notices is list && data.notices.size() <= 20
+        && (data.notices.size() == 0 || data.notices[0] is map)
+        && data.insuranceSteps is list && data.insuranceSteps.size() <= 8
+        && (data.insuranceSteps.size() == 0 || data.insuranceSteps[0] is map)
+        && data.criticalServices is list && data.criticalServices.size() <= 6
+        && (data.criticalServices.size() == 0 || data.criticalServices[0] is map)
+        && (!('doctorsOnDuty' in data)
+            || (data.doctorsOnDuty is list
+                && data.doctorsOnDuty.size() <= 20
+                && (data.doctorsOnDuty.size() == 0 || data.doctorsOnDuty[0] is map)))
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Public live Digital Citizen Charter document (single signage doc: /charters/main)
+    match /charters/{charterId} {
+      allow get: if isValidId(charterId) && charterId == 'main';
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidId(charterId)
+        && charterId == 'main'
+        && isValidCharterDoc(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(charterId)
+        && charterId == 'main'
+        && isValidCharterDoc(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'schemaVersion',
+            'hospital',
+            'departments',
+            'officials',
+            'notices',
+            'insuranceSteps',
+            'criticalServices',
+            'doctorsOnDuty',
+            'updatedBy',
+            'updatedAt'
+          ])
+        );
+      allow delete: if false;
+    }
+
+    // Admin UID allowlist (read-only for self-check; managed via Firebase console)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Startup connection check document (read-only)
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+  }
+}

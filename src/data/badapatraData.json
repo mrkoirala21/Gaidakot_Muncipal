@@ -1,0 +1,993 @@
+{
+  "hospital": {
+    "name": {
+      "ne": "गैँडाकोट आधारभूत अस्पताल",
+      "en": "Gaidakot Basic Hospital"
+    },
+    "municipality": {
+      "ne": "गैँडाकोट नगरपालिका, नवलपुर (पूर्वी नवलपरासी)",
+      "en": "Gaidakot Municipality, Nawalpur (East Nawalparasi)"
+    },
+    "charterTitle": {
+      "ne": "डिजिटल नागरिक बडापत्र",
+      "en": "Digital Citizen Charter"
+    },
+    "emergencyPhone": "102 / 078-501102",
+    "emergencyPhoneNe": "१०२ / ०७८-५०११०२",
+    "ambulancePhone": "98570-00102",
+    "ambulancePhoneNe": "९८५७०-००१०२",
+    "grievanceOfficer": {
+      "ne": "श्री प्रकाश पौडेल (सूचना तथा गुनासो अधिकारी)",
+      "en": "Mr. Prakash Paudel (Information & Grievance Officer)"
+    },
+    "grievancePhone": "98470-00215",
+    "websiteNote": {
+      "ne": "जनस्वास्थ्य सेवा ऐन २०७५ बमोजिम प्रकाशित",
+      "en": "Published pursuant to Public Health Service Act 2075"
+    },
+    "autoCycleSeconds": 15,
+    "lastUpdated": {
+      "ne": "पौष २०८३",
+      "en": "Dec 2026"
+    }
+  },
+  "departments": [
+    {
+      "id": "opd",
+      "shortLabel": "OPD",
+      "title": {
+        "ne": "बहिरङ्ग सेवा",
+        "en": "OPD Services"
+      },
+      "subtitle": {
+        "ne": "चिकित्सक परामर्श तथा सामान्य स्वास्थ्य परीक्षण",
+        "en": "Doctor Consultation & Outpatient Care"
+      },
+      "hours": {
+        "ne": "आइत–बिही: ९:००–१५:०० | शुक्र: ९:००–१३:००",
+        "en": "Sun–Thu: 9:00–15:00 | Fri: 9:00–13:00"
+      },
+      "locationSummary": {
+        "ne": "भुइँ तल्ला, ब्लक 'क'",
+        "en": "Ground Floor, Block A"
+      },
+      "headOfficer": {
+        "ne": "डा. रमेश अधिकारी (मेडिकल अधिकृत)",
+        "en": "Dr. Ramesh Adhikari (Medical Officer)"
+      },
+      "headContact": "078-501201",
+      "statusText": {
+        "ne": "खुला",
+        "en": "Open"
+      },
+      "policyNote": {
+        "ne": "सबै ओ.पि.डी. टिकटहरू पूर्णतः निःशुल्क छन्। टिकट दर्ता समय: बिहान ९:०० देखि दिउँसो २:०० बजे सम्म। जेष्ठ नागरिक (७०+), अपाङ्गता भएका व्यक्ति तथा गर्भवती महिलालाई प्राथमिकता सेवा।",
+        "en": "All OPD tickets are completely free. Ticket registration: 9:00 AM to 2:00 PM. Priority queue for senior citizens (70+), persons with disabilities, and pregnant women."
+      },
+      "services": [
+        {
+          "id": "opd-general",
+          "code": "OPD-01",
+          "name": {
+            "ne": "सामान्य बहिरङ्ग सेवा (General OPD)",
+            "en": "General OPD Consultation"
+          },
+          "documents": {
+            "ne": "दर्ता टिकट; स्वास्थ्य बिमा भए बिमा कार्ड; निःशुल्क सेवाका लागि नागरिकता/परिचयपत्र",
+            "en": "OPD ticket; Health Insurance card (if enrolled); Citizenship/ID for free basic care"
+          },
+          "turnaroundTime": {
+            "ne": "१५–३० मिनेट (टोकन क्रम अनुसार)",
+            "en": "15–30 mins (by queue token)"
+          },
+          "room": {
+            "ne": "कोठा १०२, १०३ (भुइँ तल्ला)",
+            "en": "Room 102, 103 (Ground Floor)"
+          },
+          "responsibleUnit": {
+            "ne": "सामान्य चिकित्सा शाखा · डा. रमेश अधिकारी",
+            "en": "General Medicine Unit · Dr. Ramesh Adhikari"
+          },
+          "contact": "078-501201"
+        },
+        {
+          "id": "opd-pediatric",
+          "code": "OPD-02",
+          "name": {
+            "ne": "बाल रोग बहिरङ्ग सेवा (Pediatric OPD)",
+            "en": "Pediatric OPD Service"
+          },
+          "documents": {
+            "ne": "दर्ता टिकट, बालबालिकाको जन्मदर्ता/खोप कार्ड; स्वास्थ्य बिमा कार्ड (भएमा)",
+            "en": "OPD ticket, birth certificate/immunization card; Health Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "१५–२५ मिनेट",
+            "en": "15–25 mins"
+          },
+          "room": {
+            "ne": "कोठा १०५ (भुइँ तल्ला)",
+            "en": "Room 105 (Ground Floor)"
+          },
+          "responsibleUnit": {
+            "ne": "बाल स्वास्थ्य शाखा · डा. सुनिता थापा",
+            "en": "Child Health Unit · Dr. Sunita Thapa"
+          },
+          "contact": "078-501205"
+        },
+        {
+          "id": "opd-maternal",
+          "code": "OPD-03",
+          "name": {
+            "ne": "मातृ तथा प्रसूति / गर्भ जाँच (Maternal / ANC)",
+            "en": "Maternal & Antenatal Care (ANC)"
+          },
+          "documents": {
+            "ne": "सुरक्षित मातृत्व कार्ड (ANC कार्ड), दर्ता टिकट; स्वास्थ्य बिमा कार्ड (भएमा)",
+            "en": "Safe Motherhood (ANC) card, OPD ticket; Health Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट (प्राथमिकता क्रम)",
+            "en": "20–30 mins (priority access)"
+          },
+          "room": {
+            "ne": "कोठा १०७ (भुइँ तल्ला)",
+            "en": "Room 107 (Ground Floor)"
+          },
+          "responsibleUnit": {
+            "ne": "मातृ तथा प्रसूति शाखा · सि.न. अ. सरिता गुरुङ",
+            "en": "Maternal Care Unit · Sr. Nurse Sarita Gurung"
+          },
+          "contact": "078-501207"
+        },
+        {
+          "id": "opd-referral",
+          "code": "OPD-04",
+          "name": {
+            "ne": "प्रेशण तथा फलो-अप सेवा (Referral & Follow-up)",
+            "en": "Referral & Follow-up Service"
+          },
+          "documents": {
+            "ne": "अघिल्लो ओ.पि.डी. पुर्जा, परीक्षण रिपोर्ट; बिमा रेफरलका लागि अनिवार्य बिमा कार्ड",
+            "en": "Previous OPD slip, investigation reports; Insurance card mandatory for referral"
+          },
+          "turnaroundTime": {
+            "ne": "१०–२० मिनेट",
+            "en": "10–20 mins"
+          },
+          "room": {
+            "ne": "कोठा १०१ (दर्ता तथा रेफरल डेस्क)",
+            "en": "Room 101 (Registration & Referral Desk)"
+          },
+          "responsibleUnit": {
+            "ne": "मेडिकल रेकर्ड तथा रेफरल शाखा · हरिकृष्ण भुसाल",
+            "en": "Medical Records & Referral · Hari K. Bhusal"
+          },
+          "contact": "078-501200"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "shortLabel": "LAB",
+      "title": {
+        "ne": "प्रयोगशाला सेवा",
+        "en": "LAB / Pathology"
+      },
+      "subtitle": {
+        "ne": "रक्त, पिसाब, दिसा तथा जैव-रासायनिक परीक्षण",
+        "en": "Blood, Urine, Stool & Biochemical Tests"
+      },
+      "hours": {
+        "ne": "नमुना संकलन: ८:००–१४:०० | रिपोर्ट: १४:००–१६:३०",
+        "en": "Sample Collection: 8:00–14:00 | Reports: 14:00–16:30"
+      },
+      "locationSummary": {
+        "ne": "भुइँ तल्ला, ब्लक 'ख' (कोठा १२१–१२४)",
+        "en": "Ground Floor, Block B (Room 121–124)"
+      },
+      "headOfficer": {
+        "ne": "बिमल क्षेत्री (ल्याब टेक्नोलोजिस्ट)",
+        "en": "Bimal Chhetri (Lab Technologist)"
+      },
+      "headContact": "078-501221",
+      "statusText": {
+        "ne": "खुला",
+        "en": "Open"
+      },
+      "policyNote": {
+        "ne": "खाली पेट (Fasting) परीक्षणका लागि ८–१० घण्टा केही नखाई आउनुहोला (सादा पानी पिउन मिल्ने)। आकस्मिक परीक्षण २४ घण्टा उपलब्ध छ।",
+        "en": "For Fasting tests, avoid food for 8–10 hours (plain water is permitted). Emergency lab tests run 24/7."
+      },
+      "services": [
+        {
+          "id": "lab-cbc",
+          "code": "LAB-01",
+          "name": {
+            "ne": "पूर्ण रक्त गणना (CBC - Complete Blood Count)",
+            "en": "CBC (Complete Blood Count)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, payment receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "४५–६० मिनेट (उही दिन)",
+            "en": "45–60 mins (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "हेमाटोलोजी एकाइ · बिमल क्षेत्री",
+            "en": "Hematology Unit · Bimal Chhetri"
+          },
+          "contact": "078-501221"
+        },
+        {
+          "id": "lab-sugar",
+          "code": "LAB-02",
+          "name": {
+            "ne": "रगतमा चिनीको जाँच (Blood Sugar: Fasting / PP / RBS)",
+            "en": "Blood Sugar (Fasting / PP / RBS)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "३०–४५ मिनेट (उही दिन)",
+            "en": "30–45 mins (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "बायोकेमेस्ट्री एकाइ · सुष्मा रिजाल",
+            "en": "Biochemistry Unit · Sushma Rijal"
+          },
+          "contact": "078-501222"
+        },
+        {
+          "id": "lab-urine",
+          "code": "LAB-03",
+          "name": {
+            "ne": "पिसाबको सामान्य जाँच (Urine R/E)",
+            "en": "Urine Routine Examination (Urine R/E)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, सफा कन्टेनर टोकन; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, specimen token; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "३०–४५ मिनेट (उही दिन)",
+            "en": "30–45 mins (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२२ (क्लिनिकल प्याथोलोजी)",
+            "en": "Room 122 (Clinical Pathology)"
+          },
+          "responsibleUnit": {
+            "ne": "माइक्रोस्कोपी एकाइ · सुष्मा रिजाल",
+            "en": "Microscopy Unit · Sushma Rijal"
+          },
+          "contact": "078-501222"
+        },
+        {
+          "id": "lab-stool",
+          "code": "LAB-04",
+          "name": {
+            "ne": "दिसाको सामान्य जाँच (Stool R/E)",
+            "en": "Stool Routine Examination (Stool R/E)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "४५–६० मिनेट (उही दिन)",
+            "en": "45–60 mins (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२२ (क्लिनिकल प्याथोलोजी)",
+            "en": "Room 122 (Clinical Pathology)"
+          },
+          "responsibleUnit": {
+            "ne": "माइक्रोस्कोपी एकाइ · अस्मिता मल्ल",
+            "en": "Microscopy Unit · Asmita Malla"
+          },
+          "contact": "078-501223"
+        },
+        {
+          "id": "lab-tft",
+          "code": "LAB-05",
+          "name": {
+            "ne": "थाइरोइड परीक्षण (TFT: T3, T4, TSH)",
+            "en": "Thyroid Function Test (TFT)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "उही दिन (दिउँसो ३:३० पछि)",
+            "en": "Same Day (after 3:30 PM)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "हर्मोन तथा इम्युनो एकाइ · बिमल क्षेत्री",
+            "en": "Hormone & Immuno Unit · Bimal Chhetri"
+          },
+          "contact": "078-501221"
+        },
+        {
+          "id": "lab-lft",
+          "code": "LAB-06",
+          "name": {
+            "ne": "कलेजो परीक्षण (LFT - Liver Function Test)",
+            "en": "Liver Function Test (LFT)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२–३ घण्टा (उही दिन)",
+            "en": "2–3 hours (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "बायोकेमेस्ट्री एकाइ · सुष्मा रिजाल",
+            "en": "Biochemistry Unit · Sushma Rijal"
+          },
+          "contact": "078-501222"
+        },
+        {
+          "id": "lab-rft",
+          "code": "LAB-07",
+          "name": {
+            "ne": "मृगौला परीक्षण (RFT - Renal Function Test)",
+            "en": "Renal Function Test (RFT)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's prescription, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२–३ घण्टा (उही दिन)",
+            "en": "2–3 hours (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "बायोकेमेस्ट्री एकाइ · अस्मिता मल्ल",
+            "en": "Biochemistry Unit · Asmita Malla"
+          },
+          "contact": "078-501223"
+        },
+        {
+          "id": "lab-lipid",
+          "code": "LAB-08",
+          "name": {
+            "ne": "बोसो / कोलेस्टेरोल जाँच (Lipid Profile)",
+            "en": "Lipid Profile (Cholesterol Panel)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा (१०–१२ घण्टा खाली पेट), बिमा कार्ड",
+            "en": "Doctor's prescription (10–12 hr fasting), Insurance card"
+          },
+          "turnaroundTime": {
+            "ne": "२–३ घण्टा (उही दिन)",
+            "en": "2–3 hours (Same Day)"
+          },
+          "room": {
+            "ne": "कोठा १२१ (नमुना संकलन)",
+            "en": "Room 121 (Sample Collection)"
+          },
+          "responsibleUnit": {
+            "ne": "बायोकेमेस्ट्री एकाइ · बिमल क्षेत्री",
+            "en": "Biochemistry Unit · Bimal Chhetri"
+          },
+          "contact": "078-501221"
+        }
+      ]
+    },
+    {
+      "id": "xray",
+      "shortLabel": "X-Ray",
+      "title": {
+        "ne": "एक्स-रे सेवा",
+        "en": "X-Ray Services"
+      },
+      "subtitle": {
+        "ne": "डिजिटल रेडियोग्राफी (DR) इमेजिङ सेवा",
+        "en": "Digital Radiography (DR) Imaging"
+      },
+      "hours": {
+        "ne": "ओ.पि.डी.: ९:००–१६:०० | आकस्मिक: २४ सै घण्टा",
+        "en": "OPD: 9:00–16:00 | Emergency: 24/7"
+      },
+      "locationSummary": {
+        "ne": "भुइँ तल्ला, ब्लक 'ग' (कोठा १३१)",
+        "en": "Ground Floor, Block C (Room 131)"
+      },
+      "headOfficer": {
+        "ne": "नबिन कँडेल (रेडियोग्राफी टेक्नोलोजिस्ट)",
+        "en": "Nabin Kandel (Radiography Technologist)"
+      },
+      "headContact": "078-501231",
+      "statusText": {
+        "ne": "खुला",
+        "en": "Open"
+      },
+      "policyNote": {
+        "ne": "गर्भवती महिलाले एक्स-रे गर्नुअघि अनिवार्य रूपमा प्राविधिकलाई जानकारी गराउनुहोला। डिजिटल फिल्म तुरुन्त उपलब्ध हुनेछ।",
+        "en": "Please inform the radiographer before imaging if you are pregnant or suspect pregnancy. Digital films are delivered promptly."
+      },
+      "services": [
+        {
+          "id": "xray-chest",
+          "code": "XR-01",
+          "name": {
+            "ne": "छातीको एक्स-रे (Chest PA View)",
+            "en": "Chest X-Ray (PA View)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "१५–२५ मिनेट",
+            "en": "15–25 mins"
+          },
+          "room": {
+            "ne": "कोठा १३१ (डिजिटल एक्स-रे)",
+            "en": "Room 131 (Digital X-Ray)"
+          },
+          "responsibleUnit": {
+            "ne": "रेडियोलोजी शाखा · नबिन कँडेल",
+            "en": "Radiology Unit · Nabin Kandel"
+          },
+          "contact": "078-501231"
+        },
+        {
+          "id": "xray-spine",
+          "code": "XR-02",
+          "name": {
+            "ne": "मेरुदण्डको एक्स-रे (Spine AP / Lateral)",
+            "en": "Spine X-Ray (Cervical / Lumbar AP & Lat)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट",
+            "en": "20–30 mins"
+          },
+          "room": {
+            "ne": "कोठा १३१ (डिजिटल एक्स-रे)",
+            "en": "Room 131 (Digital X-Ray)"
+          },
+          "responsibleUnit": {
+            "ne": "रेडियोलोजी शाखा · नबिन कँडेल",
+            "en": "Radiology Unit · Nabin Kandel"
+          },
+          "contact": "078-501231"
+        },
+        {
+          "id": "xray-extremities",
+          "code": "XR-03",
+          "name": {
+            "ne": "हात / खुट्टा / घुँडाको एक्स-रे (Extremities)",
+            "en": "Extremities X-Ray (Hand / Foot / Knee)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "१५–२५ मिनेट",
+            "en": "15–25 mins"
+          },
+          "room": {
+            "ne": "कोठा १३१ (डिजिटल एक्स-रे)",
+            "en": "Room 131 (Digital X-Ray)"
+          },
+          "responsibleUnit": {
+            "ne": "रेडियोलोजी शाखा · दिपक राना",
+            "en": "Radiology Unit · Dipak Rana"
+          },
+          "contact": "078-501232"
+        },
+        {
+          "id": "xray-abdomen",
+          "code": "XR-04",
+          "name": {
+            "ne": "पेटको एक्स-रे (Abdomen Erect / Supine)",
+            "en": "Abdomen X-Ray (Erect / Supine)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट",
+            "en": "20–30 mins"
+          },
+          "room": {
+            "ne": "कोठा १३१ (डिजिटल एक्स-रे)",
+            "en": "Room 131 (Digital X-Ray)"
+          },
+          "responsibleUnit": {
+            "ne": "रेडियोलोजी शाखा · नबिन कँडेल",
+            "en": "Radiology Unit · Nabin Kandel"
+          },
+          "contact": "078-501231"
+        },
+        {
+          "id": "xray-pelvis",
+          "code": "XR-05",
+          "name": {
+            "ne": "कम्मर / नितम्बको एक्स-रे (Pelvis AP)",
+            "en": "Pelvis / Hip X-Ray (AP View)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट",
+            "en": "20–30 mins"
+          },
+          "room": {
+            "ne": "कोठा १३१ (डिजिटल एक्स-रे)",
+            "en": "Room 131 (Digital X-Ray)"
+          },
+          "responsibleUnit": {
+            "ne": "रेडियोलोजी शाखा · दिपक राना",
+            "en": "Radiology Unit · Dipak Rana"
+          },
+          "contact": "078-501232"
+        }
+      ]
+    },
+    {
+      "id": "usg",
+      "shortLabel": "USG",
+      "title": {
+        "ne": "भिडियो एक्स-रे सेवा",
+        "en": "USG / Ultrasound"
+      },
+      "subtitle": {
+        "ne": "अल्ट्रासोनोग्राफी तथा गर्भ परीक्षण सेवा",
+        "en": "Ultrasonography & Obstetric Imaging"
+      },
+      "hours": {
+        "ne": "आइत–बिही: १०:००–१५:०० | शुक्र: १०:००–१३:००",
+        "en": "Sun–Thu: 10:00–15:00 | Fri: 10:00–13:00"
+      },
+      "locationSummary": {
+        "ne": "भुइँ तल्ला, ब्लक 'ग' (कोठा १३५)",
+        "en": "Ground Floor, Block C (Room 135)"
+      },
+      "headOfficer": {
+        "ne": "डा. सिमा लामिछाने (रेडियोलोजिस्ट)",
+        "en": "Dr. Sima Lamichhane (Radiologist)"
+      },
+      "headContact": "078-501235",
+      "statusText": {
+        "ne": "खुला",
+        "en": "Open"
+      },
+      "policyNote": {
+        "ne": "सम्पूर्ण पेट (Whole Abdomen) को लागि खाली पेट आउनुहोस्। तल्लो पेट (Pelvic/KUB) का लागि पर्याप्त पानी पिई पिसाब थैली भरिएको हुनुपर्दछ।",
+        "en": "Fast for 4–6 hours before Whole Abdomen USG. Drink plenty of water for a full bladder prior to Pelvic / KUB scans."
+      },
+      "services": [
+        {
+          "id": "usg-abdomen",
+          "code": "USG-01",
+          "name": {
+            "ne": "सम्पूर्ण पेटको भिडियो एक्स-रे (Whole Abdomen)",
+            "en": "Whole Abdomen Ultrasound"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३५ मिनेट (तत्काल रिपोर्ट)",
+            "en": "20–35 mins (Immediate report)"
+          },
+          "room": {
+            "ne": "कोठा १३५ (अल्ट्रासाउण्ड)",
+            "en": "Room 135 (Ultrasound Suite)"
+          },
+          "responsibleUnit": {
+            "ne": "भिडियो एक्स-रे शाखा · डा. सिमा लामिछाने",
+            "en": "USG Unit · Dr. Sima Lamichhane"
+          },
+          "contact": "078-501235"
+        },
+        {
+          "id": "usg-pelvic",
+          "code": "USG-02",
+          "name": {
+            "ne": "तल्लो पेट / पाठ्यघर जाँच (Pelvic USG)",
+            "en": "Pelvic Ultrasound"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट (तत्काल रिपोर्ट)",
+            "en": "20–30 mins (Immediate report)"
+          },
+          "room": {
+            "ne": "कोठा १३५ (अल्ट्रासाउण्ड)",
+            "en": "Room 135 (Ultrasound Suite)"
+          },
+          "responsibleUnit": {
+            "ne": "भिडियो एक्स-रे शाखा · डा. सिमा लामिछाने",
+            "en": "USG Unit · Dr. Sima Lamichhane"
+          },
+          "contact": "078-501235"
+        },
+        {
+          "id": "usg-anc",
+          "code": "USG-03",
+          "name": {
+            "ne": "गर्भ जाँच भिडियो एक्स-रे (Obstetric / ANC USG)",
+            "en": "Obstetric / Pregnancy (ANC) Ultrasound"
+          },
+          "documents": {
+            "ne": "सुरक्षित मातृत्व कार्ड (ANC कार्ड), चिकित्सकको पुर्जा; बिमा कार्ड",
+            "en": "Safe Motherhood (ANC) card, doctor's slip; Insurance card"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट (प्राथमिकता सेवा)",
+            "en": "20–30 mins (priority access)"
+          },
+          "room": {
+            "ne": "कोठा १३५ (अल्ट्रासाउण्ड)",
+            "en": "Room 135 (Ultrasound Suite)"
+          },
+          "responsibleUnit": {
+            "ne": "भिडियो एक्स-रे शाखा · डा. सिमा लामिछाने",
+            "en": "USG Unit · Dr. Sima Lamichhane"
+          },
+          "contact": "078-501235"
+        },
+        {
+          "id": "usg-kub",
+          "code": "USG-04",
+          "name": {
+            "ne": "मृगौला, पिसाब नली तथा थैली जाँच (KUB USG)",
+            "en": "KUB Ultrasound (Kidney, Ureter, Bladder)"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२०–३० मिनेट (तत्काल रिपोर्ट)",
+            "en": "20–30 mins (Immediate report)"
+          },
+          "room": {
+            "ne": "कोठा १३५ (अल्ट्रासाउण्ड)",
+            "en": "Room 135 (Ultrasound Suite)"
+          },
+          "responsibleUnit": {
+            "ne": "भिडियो एक्स-रे शाखा · डा. सिमा लामिछाने",
+            "en": "USG Unit · Dr. Sima Lamichhane"
+          },
+          "contact": "078-501235"
+        },
+        {
+          "id": "usg-neck",
+          "code": "USG-05",
+          "name": {
+            "ne": "घाँटी / थाइरोइड भिडियो एक्स-रे (Neck / Thyroid USG)",
+            "en": "Neck / Thyroid Ultrasound"
+          },
+          "documents": {
+            "ne": "चिकित्सकको पुर्जा, बिल रसिद; बिमा कार्ड (भएमा)",
+            "en": "Doctor's requisition slip, receipt; Insurance card (if any)"
+          },
+          "turnaroundTime": {
+            "ne": "२५–३५ मिनेट (तत्काल रिपोर्ट)",
+            "en": "25–35 mins (Immediate report)"
+          },
+          "room": {
+            "ne": "कोठा १३५ (अल्ट्रासाउण्ड)",
+            "en": "Room 135 (Ultrasound Suite)"
+          },
+          "responsibleUnit": {
+            "ne": "भिडियो एक्स-रे शाखा · डा. सिमा लामिछाने",
+            "en": "USG Unit · Dr. Sima Lamichhane"
+          },
+          "contact": "078-501235"
+        }
+      ]
+    }
+  ],
+  "officials": [
+    {
+      "id": "official-ms",
+      "role": {
+        "ne": "मेडिकल सुपरिटेन्डेन्ट",
+        "en": "Medical Superintendent"
+      },
+      "name": {
+        "ne": "डा. राजेन्द्र कुमार श्रेष्ठ",
+        "en": "Dr. Rajendra Kumar Shrestha"
+      },
+      "phone": "98570-00201",
+      "phoneNe": "९८५७०-००२०१",
+      "photo": "/src/assets/images/officer_medical_superintendent_1798624955888.jpg"
+    },
+    {
+      "id": "official-info",
+      "role": {
+        "ne": "सूचना अधिकारी",
+        "en": "Information Officer"
+      },
+      "name": {
+        "ne": "श्री प्रकाश पौडेल",
+        "en": "Mr. Prakash Paudel"
+      },
+      "phone": "98470-00215",
+      "phoneNe": "९८४७०-००२१५",
+      "photo": "/src/assets/images/officer_information_officer_1798624957195.jpg"
+    },
+    {
+      "id": "official-grievance",
+      "role": {
+        "ne": "गुनासो सुन्ने अधिकारी",
+        "en": "Grievance Hearing Officer"
+      },
+      "name": {
+        "ne": "श्रीमती अनिता कार्की",
+        "en": "Mrs. Anita Karki"
+      },
+      "phone": "98470-00220",
+      "phoneNe": "९८४७०-००२२०",
+      "photo": "/src/assets/images/officer_grievance_officer_1798624957016.jpg"
+    }
+  ],
+  "notices": [
+    {
+      "id": "notice-hours",
+      "category": "hours",
+      "text": {
+        "ne": "सबै ओ.पि.डी. टिकटहरू पूर्णतः निःशुल्क छन्। दर्ता समय: बिहान ९:०० बजे देखि दिउँसो २:०० बजे सम्म (शुक्रबार बिहान ९:०० देखि १२:०० बजे सम्म)।",
+        "en": "All OPD tickets are completely free. Registration Hours: 9:00 AM to 2:00 PM (Friday: 9:00 AM to 12:00 PM)."
+      }
+    },
+    {
+      "id": "notice-emergency",
+      "category": "emergency",
+      "text": {
+        "ne": "आकस्मिक स्वास्थ्य सेवा तथा एम्बुलेन्स सेवा हप्ताको सातै दिन २४ सै घण्टा उपलब्ध छ। आकस्मिक सम्पर्क: १०२ / ०७८-५०११०२।",
+        "en": "Emergency healthcare & ambulance services are open 24 hours a day, 7 days a week. Emergency Contact: 102 / 078-501102."
+      }
+    },
+    {
+      "id": "notice-insurance",
+      "category": "insurance",
+      "text": {
+        "ne": "नेपाल सरकारको आधारभूत स्वास्थ्य सेवा निःशुल्क छ। स्वास्थ्य बिमा (Health Insurance) सेवा लिन अनिवार्य रूपमा बिमा कार्ड लिएर आउनुहोला।",
+        "en": "Government Basic Health Services are free. Please bring your Nepal Health Insurance card to claim insured services."
+      }
+    },
+    {
+      "id": "notice-grievance",
+      "category": "grievance",
+      "text": {
+        "ne": "सूचना तथा सेवा प्रवाह सम्बन्धी कुनै जिज्ञासा वा गुनासो भएमा सूचना अधिकारी प्रकाश पौडेल (९८४७०-००२१५) वा गुनासो सुन्ने अधिकारी अनिता कार्की (९८४७०-००२२०) लाई सम्पर्क गर्नुहोला।",
+        "en": "For information or service feedback/grievances, please contact Information Officer Prakash Paudel (98470-00215) or Grievance Hearing Officer Anita Karki (98470-00220)."
+      }
+    }
+  ],
+  "criticalServices": [
+    {
+      "id": "critical-emergency",
+      "kind": "emergency",
+      "title": {
+        "ne": "आकस्मिक सेवा",
+        "en": "Emergency Ward"
+      },
+      "hours": {
+        "ne": "२४ सै घण्टा खुला",
+        "en": "Open 24/7"
+      },
+      "phone": "078-501102",
+      "phoneNe": "०७८-५०११०२",
+      "location": {
+        "ne": "भुइँ तल्ला, मुख्य प्रवेशद्वार",
+        "en": "Ground Floor, Main Gate"
+      }
+    },
+    {
+      "id": "critical-ambulance",
+      "kind": "ambulance",
+      "title": {
+        "ne": "एम्बुलेन्स सेवा",
+        "en": "Ambulance Service"
+      },
+      "hours": {
+        "ne": "२४ सै घण्टा उपलब्ध",
+        "en": "Available 24/7"
+      },
+      "phone": "102 / 98570-00102",
+      "phoneNe": "१०२ / ९८५७०-००१०२",
+      "location": {
+        "ne": "अस्पताल प्राङ्गण, पार्किङ",
+        "en": "Hospital Courtyard"
+      }
+    },
+    {
+      "id": "critical-pharmacy",
+      "kind": "pharmacy",
+      "title": {
+        "ne": "फार्मेसी सेवा",
+        "en": "Hospital Pharmacy"
+      },
+      "hours": {
+        "ne": "२४ सै घण्टा खुला",
+        "en": "Open 24/7"
+      },
+      "phone": "078-501210",
+      "phoneNe": "०७८-५०१२१०",
+      "location": {
+        "ne": "भुइँ तल्ला, कोठा १०८",
+        "en": "Ground Floor, Room 108"
+      }
+    }
+  ],
+  "insuranceSteps": [
+    {
+      "id": "step-1",
+      "step": 1,
+      "title": {
+        "ne": "निःशुल्क ओ.पि.डी. टिकट",
+        "en": "Free OPD Ticket"
+      },
+      "description": {
+        "ne": "कोठा १०१ मा बिमा कार्ड वा परिचयपत्र देखाई निःशुल्क टिकट लिनुहोस्।",
+        "en": "Show insurance card or ID at Room 101 for a free ticket."
+      }
+    },
+    {
+      "id": "step-2",
+      "step": 2,
+      "title": {
+        "ne": "चिकित्सक परामर्श",
+        "en": "Doctor Consultation"
+      },
+      "description": {
+        "ne": "सम्बन्धित ओ.पि.डी. कोठामा टोकन क्रम अनुसार जाँच गराउनुहोस्।",
+        "en": "Visit the assigned OPD room in token order for checkup."
+      }
+    },
+    {
+      "id": "step-3",
+      "step": 3,
+      "title": {
+        "ne": "बिमा / निःशुल्क परीक्षण",
+        "en": "Tests & Diagnostics"
+      },
+      "description": {
+        "ne": "डाक्टरको पुर्जा र बिमा कार्ड लिएर LAB, X-Ray वा USG जानुहोस्।",
+        "en": "Take slip & insurance card to LAB, X-Ray, or USG."
+      }
+    },
+    {
+      "id": "step-4",
+      "step": 4,
+      "title": {
+        "ne": "औषधि वितरण / रेफरल",
+        "en": "Medicine / Referral"
+      },
+      "description": {
+        "ne": "फार्मेसी (कोठा १०८) बाट औषधि लिनुहोस् वा आवश्यक रेफरल बनाउनुहोस्।",
+        "en": "Collect medicines at Room 108 or obtain referral slip."
+      }
+    }
+  ],
+  "doctorsOnDuty": [
+    {
+      "id": "doc-ramesh",
+      "name": {
+        "ne": "डा. रमेश अधिकारी",
+        "en": "Dr. Ramesh Adhikari"
+      },
+      "specialty": {
+        "ne": "सामान्य चिकित्सा (OPD)",
+        "en": "General Medicine (OPD)"
+      },
+      "room": {
+        "ne": "कोठा १०२",
+        "en": "Room 102"
+      },
+      "shift": {
+        "ne": "०९:००–१५:००",
+        "en": "09:00–15:00"
+      },
+      "status": "available"
+    },
+    {
+      "id": "doc-sunita",
+      "name": {
+        "ne": "डा. सुनिता थापा",
+        "en": "Dr. Sunita Thapa"
+      },
+      "specialty": {
+        "ne": "बाल रोग विशेषज्ञ",
+        "en": "Pediatrics (OPD)"
+      },
+      "room": {
+        "ne": "कोठा १०५",
+        "en": "Room 105"
+      },
+      "shift": {
+        "ne": "०९:००–१५:००",
+        "en": "09:00–15:00"
+      },
+      "status": "available"
+    },
+    {
+      "id": "doc-sarita",
+      "name": {
+        "ne": "सि.न.अ. सरिता गुरुङ",
+        "en": "Sr. Nurse Sarita Gurung"
+      },
+      "specialty": {
+        "ne": "मातृ तथा प्रसूति (ANC)",
+        "en": "Maternal & ANC"
+      },
+      "room": {
+        "ne": "कोठा १०७",
+        "en": "Room 107"
+      },
+      "shift": {
+        "ne": "०९:००–१५:००",
+        "en": "09:00–15:00"
+      },
+      "status": "available"
+    },
+    {
+      "id": "doc-sima",
+      "name": {
+        "ne": "डा. सिमा लामिछाने",
+        "en": "Dr. Sima Lamichhane"
+      },
+      "specialty": {
+        "ne": "रेडियोलोजी / भिडियो एक्स-रे",
+        "en": "Radiology & USG"
+      },
+      "room": {
+        "ne": "कोठा १३५",
+        "en": "Room 135"
+      },
+      "shift": {
+        "ne": "१०:००–१५:००",
+        "en": "10:00–15:00"
+      },
+      "status": "available"
+    }
+  ]
+}
+
